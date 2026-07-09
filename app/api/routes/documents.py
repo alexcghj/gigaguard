@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -6,6 +6,7 @@ from sqlalchemy.orm import selectinload
 from app.db.models import Document, DocumentChunk
 from app.db.session import get_session
 from app.schemas.documents import DocumentDetail, DocumentSummary, IngestResponse, IngestTextRequest
+from app.services.parsing import parse_uploaded_file
 from app.services.rag.ingestor import DocumentIngestor
 
 router = APIRouter(prefix="/documents", tags=["documents"])
@@ -21,6 +22,34 @@ async def ingest_text(request: IngestTextRequest, session: AsyncSession = Depend
         text=request.text,
         source=request.source,
         metadata=request.metadata,
+    )
+
+    return IngestResponse(
+        document_id=document.id,
+        title=document.title,
+        chunks_count=chunks_count,
+        status="indexed",
+    )
+
+
+@router.post("/upload", response_model=IngestResponse)
+async def upload_document(
+    file: UploadFile = File(...),
+    session: AsyncSession = Depends(get_session),
+) -> IngestResponse:
+    try:
+        parsed = await parse_uploaded_file(file)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+    document, chunks_count = await ingestor.ingest_text(
+        session,
+        title=parsed.title,
+        text=parsed.text,
+        source=parsed.source,
+        metadata=parsed.metadata,
     )
 
     return IngestResponse(

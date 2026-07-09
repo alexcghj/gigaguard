@@ -35,6 +35,8 @@ class DocumentChunk(Base):
     document_title: Mapped[str] = mapped_column(String(255), index=True)
     chunk_index: Mapped[int] = mapped_column(Integer)
     text: Mapped[str] = mapped_column(Text)
+    embedding_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    retrieval_backend: Mapped[str] = mapped_column(String(32), default="local", index=True)
     token_estimate: Mapped[int] = mapped_column(Integer, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, index=True)
 

@@ -8,13 +8,13 @@ from app.db.session import get_session
 from app.schemas.chat import ChatRequest, ChatResponse
 from app.services.llm.factory import get_llm_client
 from app.services.rag.prompt_builder import RAGPromptBuilder
-from app.services.rag.retriever import KeywordRetriever
+from app.services.search import HybridRetriever
 from app.services.security.prompt_guard import PromptInjectionGuard
 
 router = APIRouter(prefix="/chat", tags=["chat"])
 
 guard = PromptInjectionGuard()
-retriever = KeywordRetriever()
+retriever = HybridRetriever()
 prompt_builder = RAGPromptBuilder(guard)
 
 

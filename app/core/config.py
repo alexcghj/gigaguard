@@ -12,6 +12,8 @@ class Settings(BaseSettings):
 
     # "mock" lets the project run without external credentials.
     app_llm_provider: Literal["mock", "gigachat"] = "mock"
+    app_embedding_provider: Literal["mock", "gigachat"] = "mock"
+    app_search_backend: Literal["local", "opensearch", "elasticsearch"] = "local"
 
     database_url: str = "sqlite+aiosqlite:///./gigaguard.db"
 
@@ -19,6 +21,12 @@ class Settings(BaseSettings):
     gigachat_scope: str = "GIGACHAT_API_PERS"
     gigachat_verify_ssl_certs: bool = False
     gigachat_timeout_seconds: int = 60
+    gigachat_embeddings_model: str = "Embeddings"
+
+    opensearch_url: str = "http://localhost:9200"
+    opensearch_index: str = "gigaguard_chunks"
+    opensearch_username: str = ""
+    opensearch_password: str = ""
 
     rag_top_k: int = Field(default=4, ge=1, le=10)
     rag_chunk_size: int = Field(default=900, ge=200, le=4000)

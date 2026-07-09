@@ -13,6 +13,9 @@ class SourceChunk(BaseModel):
     chunk_index: int
     score: float
     text: str
+    lexical_score: float = 0.0
+    vector_score: float = 0.0
+    rank_reason: str | None = None
 
 
 class ChatResponse(BaseModel):

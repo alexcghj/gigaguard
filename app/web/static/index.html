@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GigaGuard — Secure Corporate AI Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar glass">
+        <div class="brand">
+          <div class="brand-mark">G</div>
+          <div>
+            <div class="eyebrow">Secure RAG Platform</div>
+            <h1>GigaGuard</h1>
+          </div>
+        </div>
+
+        <div class="status-card">
+          <span class="pulse"></span>
+          <div>
+            <strong>System online</strong>
+            <p>FastAPI · RAG · Guardrails</p>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a href="#assistant" class="active">Assistant</a>
+          <a href="#knowledge">Knowledge base</a>
+          <a href="#analytics">Analytics</a>
+          <a href="/docs" target="_blank">API docs</a>
+        </nav>
+
+        <div class="stack-card">
+          <span>Stack</span>
+          <div class="chips">
+            <b>FastAPI</b><b>GigaChat</b><b>RAG</b><b>SQLAlchemy</b><b>Celery</b>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="hero glass">
+          <div>
+            <div class="eyebrow accent">Enterprise AI assistant</div>
+            <h2>Source-grounded answers with prompt-injection protection.</h2>
+            <p>
+              Upload corporate documents, ask questions, inspect ranked sources,
+              and track security events in one clean production-style interface.
+            </p>
+            <div class="hero-actions">
+              <button class="primary" onclick="focusQuestion()">Ask a question</button>
+              <button class="secondary" onclick="seedDemoDocument()">Load demo policy</button>
+            </div>
+          </div>
+          <div class="shield-card">
+            <div class="shield">⌁</div>
+            <span>Prompt Guard</span>
+            <strong id="guardStatus">Active</strong>
+          </div>
+        </section>
+
+        <section class="metrics-grid" id="analytics">
+          <article class="metric glass"><span>Total chats</span><strong id="totalChats">—</strong></article>
+          <article class="metric glass"><span>Blocked</span><strong id="blockedChats">—</strong></article>
+          <article class="metric glass"><span>Documents</span><strong id="totalDocuments">—</strong></article>
+          <article class="metric glass"><span>Chunks</span><strong id="totalChunks">—</strong></article>
+        </section>
+
+        <section class="workspace">
+          <div class="panel glass chat-panel" id="assistant">
+            <div class="panel-header">
+              <div>
+                <div class="eyebrow">Assistant</div>
+                <h3>Secure chat</h3>
+              </div>
+              <label class="toggle">
+                <input id="useRag" type="checkbox" checked />
+                <span>Use RAG</span>
+              </label>
+            </div>
+
+            <div class="chat-feed" id="chatFeed">
+              <div class="message assistant">
+                <div class="avatar">GG</div>
+                <div class="bubble">
+                  <strong>GigaGuard</strong>
+                  <p>Ask a question about uploaded documents. I will answer with sources and block suspicious instructions.</p>
+                </div>
+              </div>
+            </div>
+
+            <form class="composer" id="chatForm">
+              <textarea id="question" rows="2" placeholder="Example: What is the travel expense limit in 2026?"></textarea>
+              <button class="primary" type="submit">Send</button>
+            </form>
+          </div>
+
+          <aside class="panel glass" id="knowledge">
+            <div class="panel-header">
+              <div>
+                <div class="eyebrow">Knowledge base</div>
+                <h3>Document ingestion</h3>
+              </div>
+            </div>
+
+            <form class="upload-box" id="uploadForm">
+              <input id="fileInput" type="file" accept=".pdf,.md,.markdown,.html,.htm,.csv,.xlsx,.txt" />
+              <div class="upload-icon">⇧</div>
+              <strong>Upload files</strong>
+              <p>PDF, Markdown, HTML, CSV, XLSX, TXT</p>
+              <button class="secondary" type="submit">Index file</button>
+            </form>
+
+            <div class="manual-ingest">
+              <input id="docTitle" placeholder="Document title" />
+              <textarea id="docText" rows="5" placeholder="Paste a policy, instruction, or knowledge-base article..."></textarea>
+              <button class="secondary wide" onclick="ingestText()">Index pasted text</button>
+            </div>
+
+            <div class="sources-box">
+              <div class="panel-header compact">
+                <h4>Indexed documents</h4>
+                <button class="ghost" onclick="loadDocuments()">Refresh</button>
+              </div>
+              <div id="documentsList" class="documents-list"></div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
