@@ -8,9 +8,9 @@ Author: **Aleksandr Kuleshov** · Peter the Great St. Petersburg Polytechnic Uni
 
 ---
 
-## UI preview
+## Product UI
 
-The project includes a built-in dark enterprise-style web interface served directly by FastAPI.
+GigaGuard includes a built-in dark enterprise-style web interface served directly by FastAPI at `/`. The current UI is a polished product-style dashboard designed for portfolio demos: chat, source-ranked RAG context, document ingestion, metrics, and guardrail status are visible on one screen.
 
 ![GigaGuard UI preview](assets/ui-preview.png)
 
@@ -51,11 +51,11 @@ The project includes a built-in dark enterprise-style web interface served direc
 - [x] PostgreSQL-ready Docker Compose.
 - [x] Redis + Celery scaffold.
 - [x] Pytest tests.
-- [x] Built-in web UI.
+- [x] Polished built-in web UI with chat, sources, ingestion, metrics, and guardrail panels.
 
 ### Phase 2 — Production RAG
 
-- [x] Multi-format file upload: PDF, Markdown, HTML, CSV, XLSX, TXT.
+- [x] Multi-format file upload UI/API: PDF, Markdown, HTML, CSV, XLSX, TXT.
 - [x] Chunking with source references.
 - [x] Mock embeddings for local development.
 - [x] GigaChat embeddings adapter.
@@ -132,6 +132,16 @@ Optional OpenSearch/Elasticsearch index adapter
 
 ---
 
+
+## UI capabilities
+
+- **Product-style chat workspace** with GigaChat/RAG selector, suggested questions, and source chips.
+- **Sources & Context panel** with ranked documents, BM25, vector, hybrid score explanations, and verified-source indicators.
+- **Document Ingestion panel** with multi-format upload and `chunked → embedded → indexed` status tags.
+- **System Metrics panel** for documents, chunks, queries, blocked prompts, and latency.
+- **Security & Guardrails panel** for prompt-injection protection, PII/secrets filtering, content policy enforcement, and data isolation status.
+- **Interactive demo behavior**: send a question, simulate/receive a response, upload a file, and trigger prompt-injection blocking.
+
 ## Quick start
 
 ```bash
@@ -168,7 +178,7 @@ Run locally:
 uvicorn app.main:app --reload
 ```
 
-Open the UI:
+Open the product UI:
 
 ```text
 http://127.0.0.1:8000

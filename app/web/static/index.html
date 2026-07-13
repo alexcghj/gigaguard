@@ -1,137 +1,249 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>GigaGuard — Secure Corporate AI Assistant</title>
-    <link rel="stylesheet" href="/static/styles.css" />
-  </head>
-  <body>
-    <div class="shell">
-      <aside class="sidebar glass">
-        <div class="brand">
-          <div class="brand-mark">G</div>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GigaGuard — Secure Corporate RAG Assistant</title>
+  <meta name="description" content="Secure corporate AI assistant on GigaChat with RAG and prompt-injection protection." />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell" data-view="chat">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="grid-noise"></div>
+
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2l7 3v6c0 4.7-3.2 8-7 9-3.8-1-7-4.3-7-9V5l7-3z"/><path d="M8.6 12.1l2.2 2.3 4.7-4.8"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">GigaGuard</div>
+          <div class="brand-subtitle">SECURE RAG</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-screen="chat">
+          <span class="nav-icon">☰</span>
+          <span>Chat</span>
+        </button>
+        <button class="nav-item" data-screen="knowledge">
+          <span class="nav-icon">▤</span>
+          <span>Knowledge Base</span>
+        </button>
+        <button class="nav-item" data-screen="upload">
+          <span class="nav-icon">⇧</span>
+          <span>Upload</span>
+        </button>
+        <button class="nav-item" data-screen="search">
+          <span class="nav-icon">⌕</span>
+          <span>Search</span>
+        </button>
+        <div class="nav-section">MONITORING</div>
+        <button class="nav-item" data-screen="security">
+          <span class="nav-icon">◇</span>
+          <span>Security</span>
+        </button>
+        <button class="nav-item" data-screen="metrics">
+          <span class="nav-icon">▥</span>
+          <span>Metrics</span>
+        </button>
+        <a class="nav-item" href="/docs" target="_blank" rel="noreferrer">
+          <span class="nav-icon">⌘</span>
+          <span>API Docs</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="profile-card">
+          <div class="avatar">AD</div>
+          <div class="profile-meta">
+            <strong>Alex Doe</strong>
+            <span>admin@gigaguard.io</span>
+          </div>
+          <span class="chevron">⌄</span>
+        </div>
+        <div class="system-state">
+          <span class="live-dot"></span>
           <div>
-            <div class="eyebrow">Secure RAG Platform</div>
-            <h1>GigaGuard</h1>
+            <strong>System</strong>
+            <span>All systems operational</span>
           </div>
         </div>
+        <div class="version">GigaGuard v1.0.0</div>
+      </div>
+    </aside>
 
-        <div class="status-card">
-          <span class="pulse"></span>
-          <div>
-            <strong>System online</strong>
-            <p>FastAPI · RAG · Guardrails</p>
-          </div>
+    <main class="workspace">
+      <header class="topbar">
+        <button class="workspace-select" type="button">
+          <span>WORKSPACE</span>
+          <strong>Corporate Knowledge</strong>
+          <small>⌄</small>
+        </button>
+
+        <label class="global-search" aria-label="Global search">
+          <span>⌕</span>
+          <input id="globalSearch" type="search" placeholder="Search documents, chats, and more..." />
+          <kbd>⌘K</kbd>
+        </label>
+
+        <div class="status-row">
+          <span class="status-pill"><i></i>RAG online</span>
+          <span class="status-pill"><i></i>Embeddings ready</span>
+          <span class="status-pill status-guard"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Guard active</span>
+          <button class="notification" aria-label="Notifications">♢<span>3</span></button>
+          <div class="top-avatar">AD</div>
         </div>
+      </header>
 
-        <nav class="nav">
-          <a href="#assistant" class="active">Assistant</a>
-          <a href="#knowledge">Knowledge base</a>
-          <a href="#analytics">Analytics</a>
-          <a href="/docs" target="_blank">API docs</a>
-        </nav>
-
-        <div class="stack-card">
-          <span>Stack</span>
-          <div class="chips">
-            <b>FastAPI</b><b>GigaChat</b><b>RAG</b><b>SQLAlchemy</b><b>Celery</b>
+      <section class="content-grid">
+        <section class="chat-column">
+          <div class="chat-heading">
+            <div>
+              <h1>Chat</h1>
+              <p>Source-grounded answers over your corporate knowledge base</p>
+            </div>
+            <button class="model-select" type="button">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              GigaChat (RAG)
+              <span>⌄</span>
+            </button>
           </div>
-        </div>
-      </aside>
 
-      <main class="content">
-        <section class="hero glass">
-          <div>
-            <div class="eyebrow accent">Enterprise AI assistant</div>
-            <h2>Source-grounded answers with prompt-injection protection.</h2>
-            <p>
-              Upload corporate documents, ask questions, inspect ranked sources,
-              and track security events in one clean production-style interface.
-            </p>
-            <div class="hero-actions">
-              <button class="primary" onclick="focusQuestion()">Ask a question</button>
-              <button class="secondary" onclick="seedDemoDocument()">Load demo policy</button>
+          <div class="conversation" id="conversation">
+            <div class="message user-message">
+              <div class="bubble question-bubble">What is the travel reimbursement limit for 2026?</div>
+              <div class="message-meta">10:21 AM <span>✓✓</span></div>
+            </div>
+
+            <div class="assistant-row">
+              <div class="assistant-avatar"><svg viewBox="0 0 24 24"><path d="M12 2l7 3v6c0 4.7-3.2 8-7 9-3.8-1-7-4.3-7-9V5l7-3z"/><path d="M8.6 12.1l2.2 2.3 4.7-4.8"/></svg></div>
+              <article class="answer-card">
+                <p id="answerText">For 2026, the standard travel reimbursement limit for domestic business travel is 150,000 RUB per trip. International travel requires prior approval and has a limit of 300,000 RUB per trip. All reimbursements must be submitted within 30 days of travel completion with original receipts.</p>
+                <div class="source-chip-area">
+                  <div class="source-label">SOURCES (3)</div>
+                  <div class="source-chips" id="sourceChips">
+                    <button><span class="file-badge pdf">PDF</span>Travel Policy 2026.pdf</button>
+                    <button><span class="file-badge md">MD</span>HR Reimbursement Guide.md</button>
+                    <button><span class="file-badge pdf">PDF</span>Finance Policies v2.1.pdf</button>
+                  </div>
+                </div>
+                <div class="answer-actions">
+                  <span>10:21 AM</span>
+                  <button title="Copy answer">⧉</button>
+                  <button title="Good answer">♡</button>
+                  <button title="Bad answer">♧</button>
+                  <button title="Regenerate">↻</button>
+                </div>
+              </article>
             </div>
           </div>
-          <div class="shield-card">
-            <div class="shield">⌁</div>
-            <span>Prompt Guard</span>
-            <strong id="guardStatus">Active</strong>
+
+          <div class="suggestions" aria-label="Suggested questions">
+            <button>What are the meal allowance rates?</button>
+            <button>How do I submit a reimbursement?</button>
+            <button>What's the policy for international travel?</button>
           </div>
-        </section>
 
-        <section class="metrics-grid" id="analytics">
-          <article class="metric glass"><span>Total chats</span><strong id="totalChats">—</strong></article>
-          <article class="metric glass"><span>Blocked</span><strong id="blockedChats">—</strong></article>
-          <article class="metric glass"><span>Documents</span><strong id="totalDocuments">—</strong></article>
-          <article class="metric glass"><span>Chunks</span><strong id="totalChunks">—</strong></article>
-        </section>
-
-        <section class="workspace">
-          <div class="panel glass chat-panel" id="assistant">
-            <div class="panel-header">
-              <div>
-                <div class="eyebrow">Assistant</div>
-                <h3>Secure chat</h3>
+          <form class="composer" id="chatForm">
+            <div class="composer-box">
+              <input id="messageInput" type="text" autocomplete="off" placeholder="Ask anything about your company knowledge..." />
+              <div class="composer-tools">
+                <button type="button" title="Attach document">⌘</button>
+                <button type="button" title="Search scope">◎</button>
+                <button type="button" title="AI tools">✦</button>
               </div>
-              <label class="toggle">
-                <input id="useRag" type="checkbox" checked />
-                <span>Use RAG</span>
-              </label>
+              <button class="mic" type="button" title="Voice input">◌</button>
+              <button class="send" type="submit" title="Send message">➤</button>
             </div>
+            <div class="guard-note"><span>◇</span> Guardrails active <b>•</b> Enterprise data stays secure</div>
+          </form>
 
-            <div class="chat-feed" id="chatFeed">
-              <div class="message assistant">
-                <div class="avatar">GG</div>
-                <div class="bubble">
-                  <strong>GigaGuard</strong>
-                  <p>Ask a question about uploaded documents. I will answer with sources and block suspicious instructions.</p>
+          <div class="bottom-panels">
+            <article class="panel metrics-card">
+              <div class="panel-title"><span class="panel-icon">▥</span><strong>System Metrics</strong><small>Last 24 hours</small></div>
+              <div class="metric-grid">
+                <div><span>Documents</span><strong id="metricDocs">128</strong></div>
+                <div><span>Chunks</span><strong id="metricChunks">245.7K</strong></div>
+                <div><span>Queries</span><strong id="metricQueries">1,842</strong></div>
+                <div><span>Blocked prompts</span><strong id="metricBlocked">26</strong></div>
+                <div><span>Avg latency</span><strong id="metricLatency">742 ms</strong></div>
+              </div>
+              <svg class="sparkline" viewBox="0 0 260 46" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M2 31 L14 29 L26 34 L38 25 L50 27 L62 22 L74 30 L86 18 L98 26 L110 23 L122 33 L134 19 L146 21 L158 15 L170 27 L182 20 L194 24 L206 17 L218 21 L230 14 L244 22 L258 18" />
+              </svg>
+            </article>
+
+            <article class="panel security-card">
+              <div class="panel-title"><span class="panel-icon">◇</span><strong>Security & Guardrails</strong><small>All protections active</small></div>
+              <div class="security-content">
+                <div class="security-list">
+                  <div><span>Prompt-injection protection</span><strong>Active</strong></div>
+                  <div><span>PII & secrets filtering</span><strong>Active</strong></div>
+                  <div><span>Content policy enforcement</span><strong>Active</strong></div>
+                  <div><span>Data isolation</span><strong>Active</strong></div>
+                </div>
+                <div class="shield-holo">
+                  <div class="shield-core"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                  <strong>No threats detected</strong>
+                  <span>Last scan: 10:20 AM</span>
                 </div>
               </div>
-            </div>
-
-            <form class="composer" id="chatForm">
-              <textarea id="question" rows="2" placeholder="Example: What is the travel expense limit in 2026?"></textarea>
-              <button class="primary" type="submit">Send</button>
-            </form>
+            </article>
           </div>
-
-          <aside class="panel glass" id="knowledge">
-            <div class="panel-header">
-              <div>
-                <div class="eyebrow">Knowledge base</div>
-                <h3>Document ingestion</h3>
-              </div>
-            </div>
-
-            <form class="upload-box" id="uploadForm">
-              <input id="fileInput" type="file" accept=".pdf,.md,.markdown,.html,.htm,.csv,.xlsx,.txt" />
-              <div class="upload-icon">⇧</div>
-              <strong>Upload files</strong>
-              <p>PDF, Markdown, HTML, CSV, XLSX, TXT</p>
-              <button class="secondary" type="submit">Index file</button>
-            </form>
-
-            <div class="manual-ingest">
-              <input id="docTitle" placeholder="Document title" />
-              <textarea id="docText" rows="5" placeholder="Paste a policy, instruction, or knowledge-base article..."></textarea>
-              <button class="secondary wide" onclick="ingestText()">Index pasted text</button>
-            </div>
-
-            <div class="sources-box">
-              <div class="panel-header compact">
-                <h4>Indexed documents</h4>
-                <button class="ghost" onclick="loadDocuments()">Refresh</button>
-              </div>
-              <div id="documentsList" class="documents-list"></div>
-            </div>
-          </aside>
         </section>
-      </main>
-    </div>
 
-    <div class="toast" id="toast"></div>
-    <script src="/static/app.js"></script>
-  </body>
+        <aside class="right-rail">
+          <article class="panel sources-panel">
+            <div class="panel-header"><h2>Sources & Context</h2><a href="#">View full details</a></div>
+            <div class="ranked-list" id="rankedSources">
+              <div class="source-card">
+                <div class="rank">1</div>
+                <div class="file-icon pdf">PDF</div>
+                <div class="source-main"><strong>Travel Policy 2026.pdf</strong><span>policies/travel/</span></div>
+                <div class="score">0.92</div>
+                <div class="score-line">Hybrid score = 0.58 (BM25) + 0.34 (Vector)</div>
+                <div class="verified">◇ Verified</div>
+              </div>
+              <div class="source-card">
+                <div class="rank">2</div>
+                <div class="file-icon md">MD</div>
+                <div class="source-main"><strong>HR Reimbursement Guide.md</strong><span>hr/guides/</span></div>
+                <div class="score">0.87</div>
+                <div class="score-line">Hybrid score = 0.42 (BM25) + 0.45 (Vector)</div>
+                <div class="verified">◇ Verified</div>
+              </div>
+              <div class="source-card">
+                <div class="rank">3</div>
+                <div class="file-icon pdf">PDF</div>
+                <div class="source-main"><strong>Finance Policies v2.1.pdf</strong><span>finance/policies/</span></div>
+                <div class="score">0.74</div>
+                <div class="score-line">Hybrid score = 0.35 (BM25) + 0.39 (Vector)</div>
+                <div class="verified">◇ Verified</div>
+              </div>
+            </div>
+            <footer class="retriever-meta">Reranker: <strong>GigaChat-Embeddings</strong> <span>•</span> Top-k: <strong>5</strong></footer>
+          </article>
+
+          <article class="panel ingestion-panel">
+            <div class="panel-header"><div><h2>Document Ingestion</h2><p>Supported: PDF, Markdown, HTML, CSV, XLSX, TXT</p></div><label class="upload-btn">Upload new<input id="fileUpload" type="file" accept=".pdf,.md,.markdown,.html,.htm,.csv,.xlsx,.txt" /></label></div>
+            <div class="document-list" id="documentList">
+              <div class="document-row"><span class="file-icon pdf">PDF</span><strong>Travel Policy 2026.pdf</strong><em>2.4 MB</em><span class="tag">chunked</span><span class="tag">embedded</span><span class="tag">indexed</span><b>✓</b></div>
+              <div class="document-row"><span class="file-icon md">MD</span><strong>HR Reimbursement Guide.md</strong><em>512 KB</em><span class="tag">chunked</span><span class="tag">embedded</span><span class="tag">indexed</span><b>✓</b></div>
+              <div class="document-row"><span class="file-icon pdf">PDF</span><strong>Finance Policies v2.1.pdf</strong><em>1.8 MB</em><span class="tag">chunked</span><span class="tag">embedded</span><span class="tag">indexed</span><b>✓</b></div>
+              <div class="document-row"><span class="file-icon xlsx">XLSX</span><strong>Expense Categories 2026.xlsx</strong><em>320 KB</em><span class="tag">chunked</span><span class="tag">embedded</span><span class="tag">indexed</span><b>✓</b></div>
+            </div>
+            <a class="view-docs" href="#">View all documents (128) <span>›</span></a>
+          </article>
+        </aside>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
 </html>
