@@ -7,6 +7,9 @@ from fastapi.staticfiles import StaticFiles
 from app.api.routes.chat import router as chat_router
 from app.api.routes.documents import router as documents_router
 from app.api.routes.health import router as health_router
+from app.api.routes.demo import router as demo_router
+from app.api.routes.search import router as search_router
+from app.api.routes.security import router as security_router
 from app.api.routes.metrics import router as metrics_router
 from app.web.routes import router as web_router
 from app.core.config import settings
@@ -43,3 +46,6 @@ app.include_router(health_router)
 app.include_router(chat_router)
 app.include_router(documents_router)
 app.include_router(metrics_router)
+app.include_router(demo_router)
+app.include_router(search_router)
+app.include_router(security_router)

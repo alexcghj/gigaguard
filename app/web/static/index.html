@@ -113,6 +113,13 @@
             </button>
           </div>
 
+          <div class="demo-actions" aria-label="Demo actions">
+            <button id="seedDemo" class="action-btn primary" type="button">Load demo knowledge base</button>
+            <button id="askSample" class="action-btn" type="button">Ask sample question</button>
+            <button id="runInjectionTest" class="action-btn danger" type="button">Run injection test</button>
+            <button id="resetDemo" class="action-btn ghost" type="button">Reset local data</button>
+          </div>
+
           <div class="conversation" id="conversation">
             <div class="message user-message">
               <div class="bubble question-bubble">What is the travel reimbursement limit for 2026?</div>
@@ -189,9 +196,10 @@
                 <div class="shield-holo">
                   <div class="shield-core"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
                   <strong>No threats detected</strong>
-                  <span>Last scan: 10:20 AM</span>
+                  <span id="lastScan">Last scan: 10:20 AM</span>
                 </div>
               </div>
+              <div class="event-strip" id="eventStrip">No recent security events.</div>
             </article>
           </div>
         </section>
@@ -237,6 +245,18 @@
               <div class="document-row"><span class="file-icon xlsx">XLSX</span><strong>Expense Categories 2026.xlsx</strong><em>320 KB</em><span class="tag">chunked</span><span class="tag">embedded</span><span class="tag">indexed</span><b>✓</b></div>
             </div>
             <a class="view-docs" href="#">View all documents (128) <span>›</span></a>
+          </article>
+
+
+          <article class="panel debug-panel">
+            <div class="panel-header"><div><h2>Retrieval Debugger</h2><p>Inspect BM25-like + vector ranking for any query</p></div></div>
+            <form class="debug-search" id="debugSearchForm">
+              <input id="debugQuery" type="search" value="travel reimbursement limit 2026" aria-label="Debug search query" />
+              <button type="submit">Run</button>
+            </form>
+            <div class="debug-results" id="debugResults">
+              <div class="debug-empty">Run a query to inspect ranked chunks and score explanations.</div>
+            </div>
           </article>
         </aside>
       </section>

@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -102,3 +102,16 @@ async def get_document(document_id: str, session: AsyncSession = Depends(get_ses
         created_at=document.created_at,
         chunks=chunks,
     )
+
+
+@router.delete("/{document_id}")
+async def delete_document(document_id: str, session: AsyncSession = Depends(get_session)) -> dict:
+    result = await session.execute(select(Document).where(Document.id == document_id))
+    document = result.scalar_one_or_none()
+
+    if document is None:
+        raise HTTPException(status_code=404, detail="Document not found")
+
+    await session.execute(delete(Document).where(Document.id == document_id))
+    await session.commit()
+    return {"status": "deleted", "document_id": document_id, "title": document.title}
