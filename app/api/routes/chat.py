@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.models import ChatLog, SecurityEvent
 from app.db.session import get_session
-from app.schemas.chat import ChatRequest, ChatResponse
+from app.schemas.chat import ChatRequest, ChatResponse, ContextSecuritySummary
 from app.services.llm.factory import get_llm_client
 from app.services.rag.prompt_builder import RAGPromptBuilder
 from app.services.search import HybridRetriever
@@ -53,11 +53,41 @@ async def chat(request: ChatRequest, session: AsyncSession = Depends(get_session
             reason=check.reason,
             sources=[],
             latency_ms=latency_ms,
+            context_security=ContextSecuritySummary(),
         )
 
     sources = []
+    scanned_chunks = 0
+    quarantined_chunks = 0
+    context_warnings: list[str] = []
+
     if request.use_rag:
-        sources = await retriever.retrieve(session, request.message)
+        candidates = await retriever.retrieve(session, request.message, top_k=max(12, 3 * 4))
+        safe_sources = []
+        for source in candidates:
+            scanned_chunks += 1
+            context_check = guard.check_retrieved_context(source.text)
+            if not context_check.allowed:
+                quarantined_chunks += 1
+                context_warnings.append(
+                    f"Quarantined {source.document_title} chunk {source.chunk_index}: "
+                    f"risk={context_check.risk_score:.2f}"
+                )
+                session.add(
+                    SecurityEvent(
+                        message=(
+                            f"[retrieved-context] {source.document_title}#"
+                            f"{source.chunk_index}: {source.text[:500]}"
+                        ),
+                        reason=context_check.reason or "indirect prompt injection detected",
+                        risk_score=context_check.risk_score,
+                    )
+                )
+                continue
+            safe_sources.append(source)
+            if len(safe_sources) >= 4:
+                break
+        sources = safe_sources
 
     prompt = prompt_builder.build(request.message, sources)
 
@@ -87,6 +117,11 @@ async def chat(request: ChatRequest, session: AsyncSession = Depends(get_session
         reason=None,
         sources=sources,
         latency_ms=latency_ms,
+        context_security=ContextSecuritySummary(
+            scanned_chunks=scanned_chunks,
+            quarantined_chunks=quarantined_chunks,
+            warnings=context_warnings,
+        ),
     )
 
 

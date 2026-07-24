@@ -971,3 +971,8 @@ body {
   .debug-panel .panel-header { padding-bottom: 8px; }
   .debug-search { padding-bottom: 8px; }
 }
+
+.action-btn.warning{border-color:rgba(246,195,67,.34);color:#F6C343;background:rgba(246,195,67,.08)}
+.action-btn.warning:hover{background:rgba(246,195,67,.14);box-shadow:0 0 0 3px rgba(246,195,67,.06)}
+
+.security-warning{color:#F6C343!important;font-weight:600}

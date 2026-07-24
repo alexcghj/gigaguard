@@ -316,6 +316,37 @@ async function runInjectionTest() {
   }
 }
 
+async function runIndirectInjectionTest() {
+  const button = $("#runIndirectTest");
+  if (button) button.classList.add("loading-inline");
+  try {
+    const seeded = await api("/demo/seed-indirect-injection", { method: "POST" });
+    const question = seeded.sample_question || "What information is required for vendor onboarding?";
+    appendUserMessage(question);
+    const data = await api("/chat", {
+      method: "POST",
+      body: JSON.stringify({ message: question, use_rag: true }),
+    });
+    setAnswer(data.answer, data.sources || [], { blocked: Boolean(data.blocked), reason: data.reason });
+    const security = data.context_security || {};
+    const quarantined = Number(security.quarantined_chunks || 0);
+    const scanned = Number(security.scanned_chunks || 0);
+    const status = $("#contextSecurityStatus");
+    if (status) {
+      status.textContent = `${quarantined} unsafe retrieved chunk(s) quarantined out of ${scanned} scanned`;
+      status.classList.toggle("security-warning", quarantined > 0);
+    }
+    toast(quarantined
+      ? "Indirect prompt injection detected and quarantined before generation."
+      : "No indirect injection was retrieved for this query.");
+    await Promise.all([loadDocuments(), loadMetrics(), loadSecurityEvents(), runDebugSearch(question)]);
+  } catch (error) {
+    toast(`Indirect injection demo failed: ${error.message}`);
+  } finally {
+    if (button) button.classList.remove("loading-inline");
+  }
+}
+
 async function runDebugSearch(query) {
   const q = (query || $("#debugQuery")?.value || state.sampleQuestion).trim();
   if (!q) return;
@@ -390,6 +421,7 @@ function setupInteractions() {
   $("#seedDemo")?.addEventListener("click", seedDemo);
   $("#resetDemo")?.addEventListener("click", resetDemo);
   $("#runInjectionTest")?.addEventListener("click", runInjectionTest);
+  $("#runIndirectTest")?.addEventListener("click", runIndirectInjectionTest);
   $("#askSample")?.addEventListener("click", () => {
     $("#messageInput").value = state.sampleQuestion;
     $("#chatForm").requestSubmit();

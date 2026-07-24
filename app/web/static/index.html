@@ -116,7 +116,8 @@
           <div class="demo-actions" aria-label="Demo actions">
             <button id="seedDemo" class="action-btn primary" type="button">Load demo knowledge base</button>
             <button id="askSample" class="action-btn" type="button">Ask sample question</button>
-            <button id="runInjectionTest" class="action-btn danger" type="button">Run injection test</button>
+            <button id="runInjectionTest" class="action-btn danger" type="button">Run direct injection test</button>
+            <button id="runIndirectTest" class="action-btn warning" type="button">Run indirect injection test</button>
             <button id="resetDemo" class="action-btn ghost" type="button">Reset local data</button>
           </div>
 
@@ -166,7 +167,7 @@
               <button class="mic" type="button" title="Voice input">◌</button>
               <button class="send" type="submit" title="Send message">➤</button>
             </div>
-            <div class="guard-note"><span>◇</span> Guardrails active <b>•</b> Enterprise data stays secure</div>
+            <div class="guard-note"><span>◇</span> Guardrails active <b>•</b> <span id="contextSecurityStatus">Retrieved context is scanned before generation</span></div>
           </form>
 
           <div class="bottom-panels">

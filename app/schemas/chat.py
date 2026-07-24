@@ -18,9 +18,16 @@ class SourceChunk(BaseModel):
     rank_reason: str | None = None
 
 
+class ContextSecuritySummary(BaseModel):
+    scanned_chunks: int = 0
+    quarantined_chunks: int = 0
+    warnings: list[str] = Field(default_factory=list)
+
+
 class ChatResponse(BaseModel):
     answer: str
     blocked: bool = False
     reason: str | None = None
     sources: list[SourceChunk] = []
     latency_ms: float
+    context_security: ContextSecuritySummary = Field(default_factory=ContextSecuritySummary)

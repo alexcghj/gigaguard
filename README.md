@@ -8,6 +8,16 @@ Author: **Aleksandr Kuleshov** · Peter the Great St. Petersburg Polytechnic Uni
 
 ---
 
+
+## Latest security milestone
+
+GigaGuard now scans **retrieved document chunks** before prompt construction. Chunks containing likely indirect prompt-injection instructions are quarantined, excluded from the LLM context, and recorded as security events. Test it from the web UI with **Run indirect injection test**.
+
+```text
+user query → hybrid retrieval → context security scan → quarantine unsafe chunks
+           → safe context only → prompt builder → GigaChat / mock LLM
+```
+
 ## Product UI
 
 GigaGuard includes a built-in dark enterprise-style web interface served directly by FastAPI at `/`. The current UI is a polished product-style dashboard designed for portfolio demos: chat, source-ranked RAG context, document ingestion, metrics, and guardrail status are visible on one screen.
